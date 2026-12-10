@@ -662,7 +662,7 @@ function TransferScreen({teams,saveTeams,onBack}){
         border:"none",borderRadius:10,padding:13,fontSize:14,fontFamily:FB,letterSpacing:2}},
         "TRASFERISCI")));
 }
-function LandingScreen({onPlay}){
+function LandingScreen({onPlay,onHelp}){
   const LB=function(lg,title,sub,col){return h(Btn,{onClick:function(){onPlay(lg);},style:{width:'100%',maxWidth:320,background:col,color:'#fff',borderRadius:14,padding:'18px 16px',display:'flex',flexDirection:'column',alignItems:'center',gap:4}},
     h('div',{style:{fontFamily:FB,fontSize:20,letterSpacing:3}},title),
     h('div',{style:{fontSize:11,opacity:0.85,fontFamily:FD}},sub));};
@@ -674,7 +674,8 @@ function LandingScreen({onPlay}){
       h('div',{style:{fontSize:11,color:'#555',marginTop:4}},"Stagione 2026/27 \u00b7 scegli il campionato"),
       h('div',{style:{width:40,height:2,background:'#1a4fa0',margin:'10px auto 0'}})),
     LB("lba","LEGA BASKET SERIE A","LBA \u00b7 16 squadre \u00b7 statistiche 2026/27 parziali","#8b1e3f"),
-    LB("a2","LNP SERIE A2","20 squadre \u00b7 statistiche 2025/26","#1a4fa0"));}
+    LB("a2","LNP SERIE A2","20 squadre \u00b7 statistiche 2025/26","#1a4fa0"),
+    h(Btn,{onClick:onHelp,style:{width:'100%',maxWidth:320,marginTop:8,background:'transparent',color:'#7af',border:'1px solid #2a2a4a',borderRadius:12,padding:'12px 16px',fontFamily:FB,fontSize:14,letterSpacing:3}},"? ISTRUZIONI"));}
 function SetupSelectScreen({onStart,hasSaved,onResume,setAppView}){
   const [cfg,setCfg]=useState({homeCourt:true,fatigue:true,qDur:10});
   const [hId,setH]=useState(null);const [aId,setA]=useState(null);
@@ -1040,6 +1041,23 @@ function EndGame({hT,aT,score,qPts,onBack,otCount,ms,onField}){
       h(Btn,{onClick:onBack,style:{flex:1,background:"#1a4fa0",color:"#fff",border:"none",borderRadius:10,padding:10,fontSize:12,fontFamily:FB,letterSpacing:2}},"NUOVA")));
 }
 
+var HELP=[{"t":"Cos'\u00e8","p":["Simulatore azione per azione di una partita di basket, basato sulle statistiche reali dei giocatori. Due persone (o una contro l'AI) fanno da allenatori: scelgono quintetti, cambi, tattica e timeout, e negli ultimi 3 minuti decidono ogni azione."]},{"t":"1. Scelta del campionato","p":["- LEGA BASKET SERIE A: 16 squadre, statistiche 2026/27 parziali.","- LNP SERIE A2: 20 squadre, statistiche 2025/26.","Dalla schermata successiva il tasto CAMPIONATO riporta qui."]},{"t":"2. Impostazioni e squadre","p":["- CAMPO: attiva il fattore campo (vantaggio per la squadra di casa).","- STANCHEZZA: attiva il calo di rendimento di chi gioca troppi minuti di fila.","- 10' / 12': durata di ogni quarto.","- Tocca la casella CASA e scegli la squadra, poi la casella OSPITE. Accanto a ogni squadra vedi il suo OVR (valutazione complessiva).","- VAI ALLA PARTITA apre l'analisi squadre (OVR e OVR con fattore campo), poi INIZIA LA PARTITA.","- Se c'\u00e8 una partita salvata puoi scegliere RIPRENDI PARTITA o NUOVA PARTITA.","- GESTIONE GIOCATORI: sposta un giocatore da una squadra a un'altra (anche dai Free Agents). Il trasferimento resta salvato sul dispositivo."]},{"t":"3. La schermata di gioco","p":["- In alto: nomi delle squadre, falli di squadra del quarto (numero in cerchio rosso = bonus), sigle della tattica attiva (D:Z difesa a zona, V:V/V:L ritmo veloce/lento, A:PS palla sotto, A:Per perimetrale), squadra in possesso, punteggio, tempo e quarto.","- GIOCA / PAUSA avvia o ferma la simulazione; il tasto AI fa giocare l'AI (vedi sezione 5).","- AZIONI: la cronaca delle ultime azioni. SUONO ON/OFF attiva gli effetti sonori.","- In basso: i quintetti in campo con punti e falli di ogni giocatore (riquadro rosso = 4 falli, bordo inferiore colorato = giocatore stanco). Tocca un giocatore per aprire i cambi.","- CAMBIA e T.OUT (con i timeout rimasti) per ogni squadra; TATTICA per ogni squadra; STATS per il tabellino.","- Il tasto ? apre questo manuale."]},{"t":"4. Come si gioca","p":["- GIOCA avvia la palla a due, poi parte un'azione ogni 5 secondi circa.","- A fine quarto il tasto diventa Q2, Q3, Q4: premilo per ripartire.","- In caso di parit\u00e0 alla fine si giocano i tempi supplementari.","- Aprire Cambi, Tattica, Timeout o Stats mette in pausa: premi GIOCA per riprendere."]},{"t":"5. Modalit\u00e0 AI","p":["Premendo AI la partita prosegue da sola: l'AI gestisce le rotazioni, sostituisce i giocatori gravati di falli o espulsi, fa le scelte degli ultimi 3 minuti e riparte da sola tra un quarto e l'altro. Premi di nuovo AI per fermarla, oppure GIOCA per tornare al controllo manuale. Puoi comunque fare cambi e tattica anche in modalit\u00e0 AI."]},{"t":"6. Cambi (quintetto)","p":["- Il quintetto ha 5 posizioni: PLAYMAKER, due ESTERNI, due LUNGHI.","- Tocca un giocatore della panchina per inserirlo nel primo posto libero adatto, oppure trascinalo sulla posizione. Tocca una posizione per scambiarla con un'altra; TOGLI DAL CAMPO libera la posizione.","- Il colore indica quanto il giocatore \u00e8 adatto al ruolo: colore squadra = nel suo ruolo, arancio = adattabile, rosso = fuori ruolo.","- AUTO propone il quintetto migliore in base a statistiche, partita in corso, falli e stanchezza.","- CONFERMA quando le 5 posizioni sono piene. I giocatori con 5 falli non sono selezionabili."]},{"t":"7. Tattica","p":["- DIFESA: a uomo oppure a zona (la zona concede qualcosa in pi\u00f9 da 3 e toglie qualcosa da 2).","- VELOCIT\u00c0: normale, veloce o lento (ritmo delle azioni).","- ATTACCO: bilanciato, palla sotto (centri e ali grandi ricevono pi\u00f9 palloni) o perimetrale (guardie e ali ricevono pi\u00f9 palloni).","Dalla schermata Tattica il tasto CAMBI apre direttamente il quintetto."]},{"t":"8. Timeout","p":["Ogni squadra ha 2 timeout nel primo tempo e 3 nel secondo. Chiamare un timeout ferma il gioco e apre la schermata Tattica della squadra."]},{"t":"9. Falli e bonus","p":["- Al 5\u00b0 fallo personale il giocatore esce (FALLO OUT): il gioco si ferma finch\u00e9 non lo sostituisci con CAMBIA ORA.","- Dal 5\u00b0 fallo di squadra nel quarto scatta il bonus: ogni fallo successivo vale tiri liberi."]},{"t":"10. Ultimi 3 minuti","p":["Negli ultimi 3 minuti del 4\u00b0 quarto e dei supplementari si passa alla modalit\u00e0 manuale: ogni azione parte solo quando entrambi gli allenatori hanno scelto.","- Chi attacca: GIOCA (azione normale) o TIRO 3 (cerca il tiro da tre).","- Chi difende: GIOCA (difesa normale) o FALLO INT. (fallo intenzionale per fermare il cronometro)."]},{"t":"11. Stanchezza","p":["Con l'opzione STANCHEZZA attiva, chi resta in campo molti minuti di fila rende meno; in panchina recupera. Nei quintetti in basso e nella schermata Cambi il giocatore stanco \u00e8 evidenziato."]},{"t":"12. Fine partita e salvataggio","p":["- A fine partita: risultato, parziali, statistiche di squadra e MVP. STATISTICHE apre il tabellino completo, NUOVA avvia un'altra partita.","- La partita in corso si salva da sola nel browser: se chiudi la pagina puoi riprenderla.","- Sigle: PTS punti, RIM rimbalzi, AST assist, F falli, TL tiri liberi."]}];
+function HelpScreen({onBack}){
+  return h('div',{style:{position:"fixed",top:0,left:0,right:0,bottom:0,zIndex:500,background:"#07070f",display:"flex",flexDirection:"column",fontFamily:FD,color:"#fff"}},
+    h('div',{style:{display:"flex",alignItems:"center",gap:10,padding:"10px 14px",background:"#12121a",borderBottom:"1px solid #1e1e2e",flexShrink:0}},
+      h(Btn,{onClick:onBack,style:{fontSize:11,padding:"5px 12px"}},"Indietro"),
+      h('div',{style:{fontFamily:FB,fontSize:16,letterSpacing:3}},"MANUALE")),
+    h('div',{style:{flex:1,overflowY:"auto",WebkitOverflowScrolling:"touch",padding:"12px 16px 28px"}},
+      HELP.map(function(sec,i){
+        return h('div',{key:i,style:{marginBottom:16}},
+          h('div',{style:{fontFamily:FB,fontSize:15,letterSpacing:2,color:"#7af",marginBottom:6}},sec.t),
+          sec.p.map(function(t,j){
+            var bul=t.indexOf("- ")===0;
+            return h('div',{key:j,style:{fontSize:12,lineHeight:1.5,color:"#ccc",marginBottom:4,paddingLeft:bul?14:0,position:"relative"}},
+              bul&&h('span',{style:{position:"absolute",left:2,color:"#7af"}},"\u2022"),
+              bul?t.slice(2):t);}));})));
+}
+
 // MAIN APP
 function App(){
   const sv=lSv();
@@ -1068,7 +1086,7 @@ function App(){
   const [hId,setHId]=useState((sv&&sv.hId)||null);const [aId,setAId]=useState((sv&&sv.aId)||null);
   const [cfg,setCfg]=useState((sv&&sv.cfg)||{homeCourt:true,fatigue:true,qDur:10});
   const [scr,setScr]=useState("sel");
-  const [appView,setAppView]=useState("landing"); // landing | main | transfer
+  const [appView,setAppView]=useState("landing");const [showHelp,setShowHelp]=useState(false); // landing | main | transfer
   const [qSnap,setQSnap]=useState(null);
   const [score,setScore]=useState((sv&&sv.score)||{home:0,away:0});
   const [qtr,setQtr]=useState((sv&&sv.qtr)||1);
@@ -1644,7 +1662,8 @@ setTimeout(()=>{deadRef.current=true;setQtr(nq);setTl(qDurSecs);{const _ps=(nq==
   },[aiMode,play,busy,foA,scr,tl,tipDone]);
 
   // ROUTING
-  if(appView==="landing")return h(LandingScreen,{onPlay:function(lg){if(lg!==LG){applyLeague(lg);setTeams(loadTeams());setHId(null);setAId(null);setScr("sel");}setLgv(lg);setAppView("main");}});
+  if(showHelp)return h(HelpScreen,{onBack:function(){setShowHelp(false);}});
+  if(appView==="landing")return h(LandingScreen,{onHelp:function(){setShowHelp(true);},onPlay:function(lg){if(lg!==LG){applyLeague(lg);setTeams(loadTeams());setHId(null);setAId(null);setScr("sel");}setLgv(lg);setAppView("main");}});
   if(appView==="transfer")return h(TransferScreen,{teams:teams,saveTeams:saveTeams,onBack:function(){setAppView("main");}});
   if(scr==="sel")return h(SetupSelectScreen,{onStart:startNew,setAppView:setAppView,hasSaved:!!((sv&&sv.hId)&&(sv&&sv.aId)),onResume:resume});
   if(!hT||!aT)return h(SetupSelectScreen,{onStart:startNew,setAppView:setAppView,hasSaved:false,onResume:()=>{}});
@@ -1842,6 +1861,7 @@ setTimeout(()=>{deadRef.current=true;setQtr(nq);setTl(qDurSecs);{const _ps=(nq==
         foA&&h('span',{style:{fontSize:12,color:"#f88"}},"FALLO OUT"),
         aiMode&&h('span',{style:{fontSize:12,color:"#7e7",fontFamily:FB,letterSpacing:1}},"AI"),
         h('div',{onClick:function(){var v=!sndOn;SND.on=v;setSndOn(v);try{localStorage.setItem("bapp_snd",v?"1":"0");}catch(e){}if(v)sndCtx();},style:{fontSize:12,fontFamily:FB,letterSpacing:1,padding:"2px 8px",borderRadius:5,cursor:"pointer",background:"#1a1a28",color:aiMode?"#555":sndOn?"#9cf":"#777",border:"1px solid #2a2a3a"}},aiMode?"SUONO \u00b7 AI":sndOn?"SUONO ON":"SUONO OFF"),
+        h('div',{onClick:function(){setPlay(false);setShowHelp(true);},style:{fontSize:12,fontFamily:FB,letterSpacing:1,padding:"2px 9px",borderRadius:5,cursor:"pointer",background:"#1a1a28",color:"#7af",border:"1px solid #2a2a3a"}},"?"),
         h('div',{style:{marginLeft:"auto",display:"flex",gap:4,alignItems:"center"}},
           isOT?h('div',{style:{padding:"1px 8px",borderRadius:5,background:"#2a1a00",fontFamily:FB,fontSize:13,color:"#f5c518"}},qLabel)
             :[1,2,3,4].map(q=>h('div',{key:q,style:{padding:"1px 8px",borderRadius:5,background:q===qtr?"#2a2a44":"transparent",fontFamily:FB,fontSize:13,color:q<qtr?"#666":q===qtr?"#fff":"#444"}},"Q"+q)))),
